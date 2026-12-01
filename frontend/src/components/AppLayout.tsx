@@ -20,6 +20,7 @@ const MENU = [
   { key: '/cc-units', icon: <ClusterOutlined />, label: '联合循环' },
   { key: '/performance', icon: <LineChartOutlined />, label: '性能分析' },
   { key: '/degradation', icon: <FallOutlined />, label: '退化趋势' },
+  { key: '/lineage-preview', icon: <ThunderboltOutlined />, label: '血缘试算' },
   { key: '/alerts', icon: <WarningOutlined />, label: '告警中心' },
   { key: '/users', icon: <UserOutlined />, label: '用户管理', adminOnly: true },
 ];

@@ -8,6 +8,7 @@ import CCUnitsPage from './pages/CCUnits';
 import PerformancePage from './pages/Performance';
 import DegradationPage from './pages/Degradation';
 import AlertsPage from './pages/Alerts';
+import GasLineagePreview from './pages/GasLineagePreview';
 import UsersPage from './pages/Users';
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="cc-units" element={<CCUnitsPage />} />
           <Route path="performance" element={<PerformancePage />} />
           <Route path="degradation" element={<DegradationPage />} />
+          <Route path="lineage-preview" element={<GasLineagePreview />} />
           <Route path="alerts" element={<AlertsPage />} />
           <Route path="users" element={<UsersPage />} />
         </Route>
