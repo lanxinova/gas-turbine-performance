@@ -15,6 +15,7 @@
 - [backend/app/routers/performance.py](backend/app/routers/performance.py)
 - [backend/app/routers/baselines.py](backend/app/routers/baselines.py)
 - [backend/app/routers/integration.py](backend/app/routers/integration.py)
+- [backend/app/services/gas_lineage_preview.py](backend/app/services/gas_lineage_preview.py)
 - [backend/app/services/performance_calc.py](backend/app/services/performance_calc.py)
 - [backend/app/services/fuel_cache.py](backend/app/services/fuel_cache.py)
 
