@@ -178,9 +178,9 @@ export default function GasLineagePreview() {
   };
 
   const runPreview = async () => {
-    let parsed: Record<string, unknown>;
+    setResult(null);
     try {
-      parsed = JSON.parse(lineageJson);
+      JSON.parse(lineageJson);
     } catch {
       setErrorMsg('血缘 JSON 格式错误，请检查大括号与引号。');
       return;
@@ -196,7 +196,7 @@ export default function GasLineagePreview() {
         ambient_pressure_kpa: ambientPressKpa,
         relative_humidity: relHumidity,
         nominal_wobbe_kj_nm3: nominalWobbe,
-        lineage: parsed,
+        lineage: lineageJson,
       });
       setResult(resp.data);
       message.success('SHA-256 血缘验签与 ISO 2314 / 联合循环情景试算完成');
