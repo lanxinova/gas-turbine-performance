@@ -171,3 +171,23 @@ def test_integration_turbine_output_endpoint(client):
     assert body["code"] == 200
     assert len(body["data"]["turbines"]) == 1
     assert body["data"]["turbines"][0]["gas_turbine_code"] == "GT-01"
+
+
+def test_browser_text_preserves_digest_and_bounds_output(client, auth):
+    import json
+
+    lineage = _signed_lineage()
+    payload = {
+        "gas_turbine_code": "GT-01",
+        "measured_gt_power_mw": 265,
+        "lineage": json.dumps(lineage, ensure_ascii=False),
+    }
+    url = "/api/v1/integration/fuel-lineage/preview"
+    success = client.post(url, headers=auth, json=payload)
+    assert success.status_code == 200, success.text
+    assert success.json()["content_sha256"] == lineage["content_sha256"]
+    excessive = client.post(url, headers=auth, json={**payload, "measured_st_power_mw": 550})
+    assert excessive.status_code == 422
+    assert "总出力" in excessive.json()["detail"]
+    lineage["station_name"] = "changed"
+    assert client.post(url, headers=auth, json={**payload, "lineage": json.dumps(lineage)}).status_code == 422

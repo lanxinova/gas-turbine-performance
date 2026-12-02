@@ -6,7 +6,7 @@ import json
 import math
 from typing import Annotated, Any
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, Json
 
 from app.services.performance_calc import (
     combined_cycle_efficiency,
@@ -51,7 +51,7 @@ class GasLineagePreviewRequest(BaseModel):
     ambient_pressure_kpa: Annotated[FiniteNum, Field(ge=70, le=115)] = 101.325
     relative_humidity: Annotated[FiniteNum, Field(ge=0.0, le=1.0)] = 0.60
     nominal_wobbe_kj_nm3: Annotated[FiniteNum, Field(ge=35000, le=60000)] = 48000.0
-    lineage: dict[str, Any]
+    lineage: dict[str, Any] | Json[dict[str, Any]]
 
 
 def verify_and_preview_gas_lineage(
@@ -129,6 +129,9 @@ def verify_and_preview_gas_lineage(
         relative_humidity=req.relative_humidity,
     )
     q_in_kw = fuel_energy_input_kw(norm_flow_20c, norm_lhv_20c_kj)
+
+    if (req.measured_gt_power_mw + req.measured_st_power_mw) * 1000 > q_in_kw:
+        raise ValueError("机组总出力超过燃料热输入，请核对功率及选用的计量范围")
 
     cc_eff = None
     cc_total_mw = None
